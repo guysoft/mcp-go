@@ -16,6 +16,11 @@ const (
 	JSONRPCVersion = "2.0"
 )
 
+// IsSupportedProtocolVersion checks if the given version is supported
+func IsSupportedProtocolVersion(v string) bool {
+	return v == "2024-11-05" || v == "2025-06-18"
+}
+
 // Role represents the sender or recipient in a conversation
 type Role string
 

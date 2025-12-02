@@ -197,7 +197,7 @@ func (s *Server) handleInitialize(ctx context.Context, params *json.RawMessage) 
 	}
 
 	// Verify protocol version compatibility
-	if req.ProtocolVersion != types.LatestProtocolVersion {
+	if !types.IsSupportedProtocolVersion(req.ProtocolVersion) {
 		return nil, fmt.Errorf("client protocol version %s not supported", req.ProtocolVersion)
 	}
 
@@ -215,7 +215,7 @@ func (s *Server) handleInitialize(ctx context.Context, params *json.RawMessage) 
 	}
 
 	return &types.InitializeResult{
-		ProtocolVersion: types.LatestProtocolVersion,
+		ProtocolVersion: req.ProtocolVersion,
 		Capabilities:    s.capabilities,
 		ServerInfo:      s.info,
 	}, nil
